@@ -1,22 +1,40 @@
-name: Build release zip
+name: Release
+# Push a version tag (e.g. v1.3) and GitHub builds speed_limiter.zip and publishes a release with it.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ['v*']
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build speed_limiter.zip
         run: ./build.sh
-      - name: Attach to the release
-        if: github.event_name == 'release'
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" speed_limiter.zip --clobber
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          # release notes: that version's section of CHANGELOG.md, plus install steps
+          NOTES=$(awk -v v="## $VER" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md)
+          {
+            echo "Set a maximum speed for your car and it won't go past it, even with the pedal floored."
+            echo
+            echo "**Install:** download \`speed_limiter.zip\` below (don't unzip it), put it in \`%LOCALAPPDATA%\\BeamNG\\BeamNG.drive\\current\\mods\`, start the game and add **Speedlimiter** from the UI apps menu (Ctrl+U)."
+            echo
+            echo "**What's new in $VER**"
+            echo "$NOTES"
+          } > notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" speed_limiter.zip --clobber
+          else
+            gh release create "$TAG" speed_limiter.zip --title "Speed Limiter $VER" --notes-file notes.md
+          fi
       - name: Keep as a build artifact
         uses: actions/upload-artifact@v4
         with:

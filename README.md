@@ -52,7 +52,8 @@ The zip is just the contents of the `mod` folder.
 - Linux/macOS: `./build.sh`
 
 Both create `speed_limiter.zip` in the repository root.
-Publishing a GitHub release (tag like `v1.2`) builds the zip and attaches it automatically.
+To publish a new version: update `mod/info.json` and `CHANGELOG.md`, then push a tag like `v1.3`
+(`git tag v1.3 && git push origin v1.3`). GitHub Actions builds the zip and publishes the release with it.
 
 ## License
 
