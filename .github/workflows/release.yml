@@ -1,9 +1,14 @@
 name: Release
-# Push a version tag (e.g. v1.3) and GitHub builds speed_limiter.zip and publishes a release with it.
+# Push a version tag (e.g. v1.3), or run this workflow from the Actions tab with a version, and GitHub builds
+# speed_limiter.zip and publishes a release with it.
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g. 1.3) - leave empty to only build the zip'
+        required: false
 permissions:
   contents: write
 jobs:
@@ -14,11 +19,12 @@ jobs:
       - name: Build speed_limiter.zip
         run: ./build.sh
       - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || inputs.version != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          TAG="${GITHUB_REF_NAME}"
+          if [ -n "$INPUT_VERSION" ]; then TAG="v${INPUT_VERSION#v}"; else TAG="${GITHUB_REF_NAME}"; fi
           VER="${TAG#v}"
           # release notes: that version's section of CHANGELOG.md, plus install steps
           NOTES=$(awk -v v="## $VER" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md)
@@ -33,7 +39,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" speed_limiter.zip --clobber
           else
-            gh release create "$TAG" speed_limiter.zip --title "Speed Limiter $VER" --notes-file notes.md
+            gh release create "$TAG" speed_limiter.zip --target "$GITHUB_SHA" --title "Speed Limiter $VER" --notes-file notes.md
           fi
       - name: Keep as a build artifact
         uses: actions/upload-artifact@v4
