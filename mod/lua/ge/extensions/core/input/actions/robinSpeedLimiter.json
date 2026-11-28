@@ -1,0 +1,42 @@
+{
+ "robinSpeedLimiterToggle": {
+  "cat": "vehicle",
+  "order": 200,
+  "ctx": "tlua",
+  "onDown": "extensions.robinSpeedLimiter.toggle()",
+  "title": "Speed limiter on/off (Speed Limiter)",
+  "desc": "Switch the speed limiter on or off"
+ },
+ "robinSpeedLimiterUp": {
+  "cat": "vehicle",
+  "order": 201,
+  "ctx": "tlua",
+  "onDown": "extensions.robinSpeedLimiter.up()",
+  "title": "Speed limit +5 (Speed Limiter)",
+  "desc": "Raise the speed limit by 5"
+ },
+ "robinSpeedLimiterDown": {
+  "cat": "vehicle",
+  "order": 202,
+  "ctx": "tlua",
+  "onDown": "extensions.robinSpeedLimiter.down()",
+  "title": "Speed limit -5 (Speed Limiter)",
+  "desc": "Lower the speed limit by 5"
+ },
+ "robinSpeedLimiterSet": {
+  "cat": "vehicle",
+  "order": 203,
+  "ctx": "tlua",
+  "onDown": "extensions.robinSpeedLimiter.setToCurrent()",
+  "title": "Speed limit = current speed (Speed Limiter)",
+  "desc": "Set the limit to the speed you're driving and switch it on"
+ },
+ "robinSpeedLimiterAuto": {
+  "cat": "vehicle",
+  "order": 204,
+  "ctx": "tlua",
+  "onDown": "extensions.robinSpeedLimiter.toggleAuto()",
+  "title": "Speed limit follows the road on/off (Speed Limiter)",
+  "desc": "Let the limit follow the speed limit of the road you're on"
+ }
+}

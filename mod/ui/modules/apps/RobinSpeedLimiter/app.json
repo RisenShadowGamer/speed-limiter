@@ -1,0 +1,18 @@
+{
+  "domElement": "<robin-speed-limiter></robin-speed-limiter>",
+  "name": "Speedlimiter",
+  "description": "Set a maximum speed for your car. The car won't go faster than the limit while it's on.",
+  "directive": "robinSpeedLimiter",
+  "author": "Robin",
+  "version": "1.2",
+  "types": [
+    "ui.apps.categories.vehicle"
+  ],
+  "css": {
+    "width": "330px",
+    "height": "132px",
+    "right": "320px",
+    "bottom": "10px"
+  },
+  "preserveAspectRatio": true
+}

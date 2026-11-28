@@ -1,0 +1,24 @@
+name: Build release zip
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build speed_limiter.zip
+        run: ./build.sh
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" speed_limiter.zip --clobber
+      - name: Keep as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: speed_limiter
+          path: speed_limiter.zip
